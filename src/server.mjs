@@ -45,6 +45,11 @@ app.use(async (ctx, next) => {
     ctx.set('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
     ctx.set('Access-Control-Allow-Headers', 'Authorization,Content-Type');
 
+    // Security Headers
+    ctx.set('X-Content-Type-Options', 'nosniff');
+    ctx.set('X-Frame-Options', 'SAMEORIGIN');
+    ctx.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+
     if (ctx.method === 'OPTIONS') {
         ctx.status = 204;
         return;
